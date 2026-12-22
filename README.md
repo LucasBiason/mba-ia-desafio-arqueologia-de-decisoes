@@ -9,14 +9,27 @@ Essa história é uma boa entrada para a [investigação arquitetural descrita n
 1. **Para entender o problema de 2022**, leia a [decisão de separar os schemas](docs/adrs/ADR-003-schema-por-clinica.md), o [relato do incidente](docs/postmortems/2022-04-12-deploy-travado.md), a [condição para proteger os dados](docs/adrs/ADR-014-criptografia-de-campos.md) e a [decisão de unificar as tabelas](docs/adrs/ADR-015-schema-unico-tenant-id.md).
 2. **Para explorar as demais escolhas**, use a [linha do tempo das 16 ADRs](docs/adrs/README.md). O índice contém o grafo de relações e os candidatos descartados pelos três Es.
 3. **Para trabalhar no sistema atual**, abra o [HLD](docs/HLD.md). Ele acompanha uma marcação, um cancelamento, um anexo e um lembrete até o último passo que aparece no código.
-4. **Para visualizar o sistema**, siga a sequência [C1 · pessoas e integrações](docs/c4/horalis-c1.puml), [C2 · containers e protocolos](docs/c4/horalis-c2.puml) e [C3 · componentes da aplicação](docs/c4/horalis-c3.puml). Os arquivos são fontes PlantUML com a biblioteca C4.
+4. **Para visualizar o sistema**, abra as imagens renderizadas na tabela abaixo. As fontes editáveis usam PlantUML com a biblioteca C4.
 5. **Para conferir a entrega**, siga o [roteiro de avaliação](docs/adrs/avaliador/README.md), com os comandos e as evidências organizados na ordem de verificação.
+
+## Diagramas da arquitetura
+
+| Diagrama | Imagem | Vetor ampliável | Fonte editável |
+| --- | --- | --- | --- |
+| C1 — Pessoas e sistemas externos | [PNG](docs/adrs/avaliador/diagramas/horalis-c1.png) | [SVG](docs/adrs/avaliador/diagramas/horalis-c1.svg) | [PlantUML](docs/c4/horalis-c1.puml) |
+| C2 — Containers e protocolos | [PNG](docs/adrs/avaliador/diagramas/horalis-c2.png) | [SVG](docs/adrs/avaliador/diagramas/horalis-c2.svg) | [PlantUML](docs/c4/horalis-c2.puml) |
+| C3 — Componentes da aplicação | [PNG](docs/adrs/avaliador/diagramas/horalis-c3.png) | [SVG](docs/adrs/avaliador/diagramas/horalis-c3.svg) | [PlantUML](docs/c4/horalis-c3.puml) |
+| Relações entre ADRs | [PNG](docs/adrs/avaliador/diagramas/relacoes.png) | [SVG](docs/adrs/avaliador/diagramas/relacoes.svg) | [Mermaid interativo](docs/adrs/README.md#relações) |
+
+![Contexto do Horalis](docs/adrs/avaliador/diagramas/horalis-c1.png)
+
+O [HLD](docs/HLD.md) explica os três níveis em detalhes. Abra os vetores para ampliar os diagramas de containers e componentes.
 
 ## Como a investigação foi conduzida
 
 A primeira leitura foi a [nota da Camila](contexto/LEIA-ME.md). Ela avisa que houve conversas perdidas e que parte do material vem de lembranças. Isso muda o peso de uma frase como “a unificação foi para economizar”. O comentário existe no [canal geral em outubro de 2023](contexto/slack/geral.md#L103-L105). Na [ata de maio de 2022](contexto/atas/2022-05-20-reuniao-tenancy.md), a equipe tinha registrado a possível economia como efeito colateral. O próprio postmortem já pedia uma revisão do isolamento por causa do deploy. Por isso a ADR preserva as duas versões e explica por que o problema de implantação tem evidência mais forte.
 
-O trabalho de leitura, elaboração dos textos e revisão técnica contou com **OpenAI Codex**. Uma frente do Codex levantou as decisões, confrontou os rastros com o histórico e redigiu os documentos. Outra fez uma leitura independente das fontes e dos vínculos. A verificação humana permanece separada dessa revisão assistida.
+Usei o **OpenAI Codex** para organizar as fontes, reconstruir as decisões e redigir os documentos. Uma segunda sessão fez uma revisão independente das evidências, dos vínculos e das interpretações do código. Essa revisão técnica é assistida por IA. A conferência humana é uma etapa distinta.
 
 ### Roteiro da investigação
 

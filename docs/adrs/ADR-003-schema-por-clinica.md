@@ -22,7 +22,7 @@ Manter clínicas e usuários em `public`. Para os dados operacionais, usar o sch
 
 ### Positivas
 
-No caminho normal de acesso, esquecer uma condição de clínica já não bastava para incluir na mesma consulta os pacientes das demais clínicas.
+Com a conexão direcionada ao schema da clínica autenticada, uma consulta sem o filtro de clínica ainda ficava restrita às tabelas daquele schema.
 
 ### Negativas
 

@@ -23,7 +23,7 @@ A reunião de 20/05 escolheu a quarta opção, condicionada à criptografia dos 
 
 ### Por que as versões divergem
 
-Em outubro de 2023 Helena atribuiu a unificação à economia no RDS. Thiago confirmou que a conta caiu. A ata de maio de 2022 já previa essa possibilidade como efeito colateral e a excluía expressamente dos motivos. Adoto **o problema do deploy** como causa. A ata contemporânea compara as quatro opções segundo esse problema, e o postmortem anterior já pedia rever o isolamento. O comentário de 2023 documenta um efeito observado depois.
+Em outubro de 2023 Helena atribuiu a unificação à economia no RDS. Thiago confirmou que a conta caiu. A ata de maio de 2022 já previa essa possibilidade como efeito colateral e a excluía expressamente dos motivos. A ata de maio de 2022 sustenta a motivação adotada aqui: **o problema do deploy**. A ata contemporânea compara as quatro opções segundo esse problema, e o postmortem anterior já pedia rever o isolamento. O comentário de 2023 documenta um efeito observado depois.
 
 Há ainda uma diferença entre plano e execução. A ata prevê `tenant_id` nos jobs. O diff de [`827b1b7`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/827b1b71a4f067c7df7db0d2d6683b90d9a07422) retira esse parâmetro do job de lembrete. No código atual, o comando filtra por clínica e despacha apenas o ID do agendamento. O worker lê a clínica pela relação do registro.
 

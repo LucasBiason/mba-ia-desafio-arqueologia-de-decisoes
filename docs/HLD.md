@@ -6,13 +6,13 @@
 
 A recepção precisa marcar uma consulta, o paciente precisa encontrá-la no app e o lembrete precisa chegar a tempo. Os três caminhos usam a mesma agenda. A fronteira mais importante é a clínica, chamada de *tenant* no código. Saber quem está autenticado e a qual clínica pertence determina quais dados cada requisição deve alcançar.
 
-O Horalis oferece um painel para a equipe e uma API para o app. O código do app fica fora deste repositório. O sistema também administra anexos de consultas e executa tarefas em segundo plano. Veja [quem usa o sistema e com quais serviços ele se comunica](c4/horalis-c1.puml).
+O Horalis oferece um painel para a equipe e uma API para o app. O código do app fica fora deste repositório. O sistema também administra anexos de consultas e executa tarefas em segundo plano. Veja [quem usa o sistema e com quais serviços ele se comunica](adrs/avaliador/diagramas/horalis-c1.svg). A [fonte C1](c4/horalis-c1.puml) permite editar o diagrama.
 
 ## 2. Arquitetura geral
 
 O [monólito PHP com Laravel e Blade](adrs/ADR-002-monolito-laravel-blade.md) atende navegador e app. A mesma imagem PHP 8.2 com Laravel 10 roda em três processos com funções diferentes. O processo web responde à requisição, o agendador seleciona lembretes e o worker executa os envios. Uma marcação bem-sucedida não precisa esperar a resposta de um provedor de mensagens.
 
-O [C2](c4/horalis-c2.puml) usa os **sete serviços** do [Compose de desenvolvimento](../docker-compose.yml). As imagens e as portas abaixo pertencem a esse ambiente. O [Dockerfile](../docker/Dockerfile) e o [manifesto do Composer](../composer.json) identificam o runtime e as integrações.
+O [C2 renderizado](adrs/avaliador/diagramas/horalis-c2.svg) ([fonte PlantUML](c4/horalis-c2.puml)) mostra os **sete serviços** do [Compose de desenvolvimento](../docker-compose.yml). As imagens e as portas abaixo pertencem a esse ambiente. O [Dockerfile](../docker/Dockerfile) e o [manifesto do Composer](../composer.json) identificam o runtime e as integrações.
 
 | Serviço | Tecnologia | Responsabilidade e comunicação |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Há duas perspectivas para o armazenamento. O C1 mostra a integração externa d
 
 ## 3. Componentes e responsabilidades
 
-O [C3](c4/horalis-c3.puml) abre o container `app`. O agendador e o worker executam partes da mesma base de código em seus próprios processos.
+O [C3 renderizado](adrs/avaliador/diagramas/horalis-c3.svg) ([fonte PlantUML](c4/horalis-c3.puml)) abre o container `app`. O agendador e o worker executam partes da mesma base de código em seus próprios processos.
 
 | Parte do monólito | O que faz e onde conferir |
 | --- | --- |
