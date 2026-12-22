@@ -17,7 +17,7 @@ Seis clínicas relataram que pacientes não abriam os e-mails. Uma delas mediu 2
 
 ## Decisão
 
-Implementar SMS via Twilio como um canal do contrato comum. O SMS virou o padrão de configuração em março de 2020. A prioridade mudou em 2023 e o Twilio continua como alternativa quando o WhatsApp não atende o paciente ou falha.
+Implementar SMS via Twilio como um canal do contrato comum. O SMS virou o padrão de configuração em março de 2020. A prioridade mudou em 2023 e o Twilio continua como alternativa quando o paciente não autorizou o WhatsApp ou o envio por esse canal falha.
 
 ## Consequências
 
@@ -27,7 +27,7 @@ O time pôde iniciar o envio por SMS nas três parceiras em 16/03 sem depender d
 
 ### Negativas
 
-Cada envio tem custo. Na comparação relatada em 2023, Rafael também atribuiu ao SMS menor leitura que ao WhatsApp. A equipe não registrou no canal um valor exato por mensagem.
+Cada envio tem custo. Em 2023, Rafael relatou que os pacientes liam menos SMS do que mensagens de WhatsApp. A equipe não registrou no canal um valor exato por mensagem.
 
 ## Evidências
 

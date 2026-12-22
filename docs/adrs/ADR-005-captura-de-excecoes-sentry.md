@@ -19,7 +19,7 @@ Encaminhar exceções reportáveis ao Sentry pela integração do Laravel. No c�
 
 ### Positivas
 
-Há um resultado documentado. Em 12/04/2022, o Sentry agrupou os erros de coluna ausente e alertou a equipe dois minutos depois do início das migrations. Esse incidente demonstra uso posterior, sem explicar uma decisão de 2019.
+Em 12/04/2022, o Sentry agrupou os erros de coluna ausente e alertou a equipe dois minutos depois do início das migrations. Esse incidente demonstra uso posterior, sem explicar uma decisão de 2019.
 
 ### Negativas
 

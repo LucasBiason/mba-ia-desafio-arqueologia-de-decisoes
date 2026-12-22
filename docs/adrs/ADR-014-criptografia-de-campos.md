@@ -6,13 +6,13 @@
 
 ## Contexto
 
-Com os dados das clínicas na mesma tabela, uma pessoa com acesso direto ao banco poderia ler CPF e notas clínicas. A DPO explicou que a proteção do disco não resolve essa leitura. Ao mesmo tempo a recepção precisava localizar pacientes por CPF.
+Com a unificação em estudo, a DPO alertou que uma pessoa com acesso direto ao banco poderia ler CPF e notas clínicas. Ela explicou que a proteção do disco não resolve essa leitura. Ao mesmo tempo a recepção precisava localizar pacientes por CPF.
 
 ## Opções consideradas
 
 - Confiar só na criptografia de disco. A DPO explicou que ela cobre outra ameaça.
 - Unificar primeiro e criptografar depois, ou fazer tudo junto. A DPO descartou essas sequências.
-- Cifrar os dois campos na aplicação e manter uma impressão do CPF calculada com chave própria para comparação exata.
+- Cifrar os dois campos na aplicação e manter um hash do CPF calculado com chave própria para comparação exata.
 
 ## Decisão
 

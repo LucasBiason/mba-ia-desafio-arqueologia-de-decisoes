@@ -19,7 +19,7 @@ Uma rodada de quatorze minutos já ultrapassava o intervalo de dez. Impedir sobr
 
 ## Decisão
 
-Em 12/02, Rafael fechou Redis e worker. O comando `lembretes:enfileirar` seleciona os agendamentos e despacha um job por lembrete na fila `notificacoes`. A trava de sobreposição ficou no agendador e uma marca em cache passou a conter o reenvio à fila.
+Em 12/02, Rafael confirmou a fila Redis com worker dedicado. O comando `lembretes:enfileirar` seleciona os agendamentos e despacha um job por lembrete na fila `notificacoes`. O agendador ficou responsável por impedir a sobreposição, e uma chave em cache por agendamento passou a limitar despachos repetidos.
 
 ## Consequências
 

@@ -4,7 +4,7 @@ Este guia acompanha o fluxo de avaliação do enunciado. Ele indica onde localiz
 
 A reconstrução documenta 16 decisões arquiteturais entre 2019 e 2023, identifica as escolhas que foram substituídas e descreve a arquitetura atual. A evidência inicial foi obtida em 22/12/2026 num clone remoto íntegro, na revisão `4ad90ab9a6056d57dd5446839e8908baf7e89624`. O histórico da base tem 163 commits, todos preservados. A revisão candidata tinha 167 commits. Os arquivos desta pasta são o registro de evidências da investigação, acrescentado posteriormente.
 
-A lista interna de decisões e as janelas de datas do avaliador são privadas. A matriz abaixo apresenta evidências dos 26 critérios públicos. O resultado definitivo dos critérios que dependem dessa lista fica com o avaliador. A integração final na `main` também deve ser verificada após integrar a entrega.
+A lista interna de decisões e as janelas de datas do avaliador são privadas. A matriz abaixo apresenta evidências dos 26 critérios públicos. O resultado definitivo dos critérios que dependem dessa lista fica com o avaliador. A integração na `main` foi conferida em clone integral no commit `17b6c5cbbca3b16d25fe38e0757449a58ce2d23b`. A base é ancestral da versão integrada, a árvore preserva as áreas protegidas e os três C4 compilaram. O [registro pós-integração](provas/pos-integracao.txt) complementa a coleta inicial.
 
 [Enunciado preservado na revisão original](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/blob/683762ff17c93179b597bb06c703a80d82d82d06/README.md)
 
@@ -82,7 +82,7 @@ Onze ADRs contêm **Needs Input** (001, 004, 005, 008, 009, 010, 011, 012, 013, 
 
 A linha do tempo reproduz exatamente os 16 números, datas, títulos, status e links dos arquivos. São 32 vínculos direcionados nos metadados, que representam 16 pares de decisões. A comparação verificou que as 16 arestas do Mermaid correspondem aos 16 pares e que as substituições e emendas possuem referências recíprocas.
 
-A renderização local foi feita a partir do próprio bloco Mermaid, com a execução offline. O renderizador encontrou 16 nós e 16 arestas. A visualização pelo GitHub deve ser conferida ao abrir a versão integrada.
+A renderização local foi feita a partir do próprio bloco Mermaid, com a execução offline. O renderizador encontrou 16 nós e 16 arestas. O índice integrado também foi aberto no GitHub. O renderizador exibiu os 16 nós e as relações, com controles para ampliar e navegar pelo grafo.
 
 ![Grafo de relações obtido do Markdown do índice](diagramas/relacoes.png)
 
@@ -122,7 +122,7 @@ java -jar plantuml.jar -checkonly "docs/c4/*.puml"
 
 | Nível | O que conferir | Fonte editável |
 | --- | --- | --- |
-| C1 — Contexto | Pessoas, painel e app mobile como clientes, integrações externas. | [horalis-c1.puml](../../c4/horalis-c1.puml) |
+| C1 — Contexto | Equipe da clínica, paciente, app do paciente e integrações externas. | [horalis-c1.puml](../../c4/horalis-c1.puml) |
 | C2 — Containers | Os sete serviços do Compose, fluxos entre processos e tecnologia de cada relação. | [horalis-c2.puml](../../c4/horalis-c2.puml) |
 | C3 — Componentes | Controllers, serviços, persistência, autenticação, eventos e integrações dentro da aplicação. | [horalis-c3.puml](../../c4/horalis-c3.puml) |
 
@@ -142,7 +142,7 @@ O C2 distingue os processos web, scheduler, worker, banco, cache e armazenamento
 
 ![C3 do Horalis](diagramas/horalis-c3.png)
 
-O C3 permite seguir a responsabilidade técnica do painel e da API até as classes que implementam a agenda, os lembretes e a informação persistida.
+O C3 mostra as rotas, a autenticação, os modelos, as regras de agenda, os anexos e os eventos locais. O C2 mostra a fila e os processos que selecionam e enviam os lembretes.
 
 [Saída de compilação](provas/plantuml.txt) · Imagens vetoriais para ampliar: [C1](diagramas/horalis-c1.svg), [C2](diagramas/horalis-c2.svg), [C3](diagramas/horalis-c3.svg).
 
@@ -156,7 +156,7 @@ Três hipóteses foram corrigidas a partir das fontes, incluindo a tabela das no
 
 ## Matriz dos 26 critérios públicos
 
-**Conferido** indica evidência objetiva observada ou verificável diretamente nos arquivos referenciados. **Revisão interna** indica evidência pública reunida cujo julgamento completo exige a lista privada. **Pós-integração** indica uma condição de publicação ou de consulta no GitHub que deve ser repetida na versão entregue. As siglas C01–C26 numeram os itens na ordem do enunciado.
+**Conferido** indica evidência objetiva observada ou verificável diretamente nos arquivos referenciados. **Revisão interna** indica evidência pública reunida cujo julgamento completo exige a lista privada. **Pós-integração** indica verificação realizada na primeira integração e que deve ser repetida sobre a revisão que será avaliada. As siglas C01–C26 numeram os itens na ordem do enunciado.
 
 | ID | Critério | Evidência específica | Resultado da conferência |
 | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ Três hipóteses foram corrigidas a partir das fontes, incluindo a tabela das no
 | C09 | Needs Input quando o motivo ou alternativas faltam | 11 ADRs sinalizam lacunas. [Exemplo](../ADR-001-postgresql.md) · [Saída](provas/checagem-estrutural.txt) | Revisão interna |
 | C10 | Divergência documentada e fonte adotada justificada | A explicação do deploy e a economia no RDS constam da ADR-015. [Recortes](provas/recortes-de-fontes.txt) · [ADR](../ADR-015-schema-unico-tenant-id.md) | Conferido no caso documentado, revisão interna da cobertura |
 | C11 | Índice integral, em ordem, número, título, status, data e link | 16 linhas comparadas com os metadados. [Saída](provas/checagem-estrutural.txt) | Conferido |
-| C12 | Mermaid renderizável e grafo coerente | Render local com 16 nós, 16 arestas correspondentes aos metadados. [Saída](provas/mermaid.txt) · [Imagem](diagramas/relacoes.png) | Conferido localmente, pós-integração no GitHub |
+| C12 | Mermaid renderizável e grafo coerente | Render local com 16 nós, 16 arestas correspondentes aos metadados. [Saída](provas/mermaid.txt) · [Imagem](diagramas/relacoes.png) | Conferido localmente e no GitHub |
 | C13 | Quatro ou mais descartes com evidência e regra 3 Es | Oito descartes explicados. [Índice](../README.md#o-que-ficou-fora) | Conferido |
 | C14 | As dez seções do HLD | Dez seções identificadas. [HLD](../../HLD.md) | Conferido |
 | C15 | HLD retrata HEAD sem omitir containers ou incluir obsoletos | Sete serviços no Compose, S3Mock atual, sem MinIO no retrato vigente. [Recortes](provas/recortes-de-fontes.txt) · [HLD](../../HLD.md) | Conferido nos componentes públicos, revisão interna do estado |
@@ -184,8 +184,8 @@ Três hipóteses foram corrigidas a partir das fontes, incluindo a tabela das no
 | C22 | Dois prompts escritos/adaptados e apresentados | Dois recortes em blocos no README. [README](../../../README.md) | Conferido |
 | C23 | Dois erros reais da IA com evidências e correção | Três hipóteses corrigidas, reproduzíveis pelo código. [README](../../../README.md) · [Recortes](provas/recortes-de-fontes.txt) | Conferido |
 | C24 | Localização dos artefatos e ordem sugerida de leitura | Roteiro de leitura por decisões e arquitetura. [README](../../../README.md) | Conferido |
-| C25 | Base ancestral da main | Ancestralidade confirmada na candidata e na main disponível durante a coleta. [Saída](provas/historico.txt) | Pós-integração |
-| C26 | Nenhuma diferença fora do escopo entre a base e a main | Diff vazio nas áreas protegidas na candidata e na main disponível durante a coleta. [Saída](provas/historico.txt) | Pós-integração |
+| C25 | Base ancestral da main | Ancestralidade confirmada na candidata e na integração. [Saída](provas/pos-integracao.txt) | Pós-integração conferida |
+| C26 | Nenhuma diferença fora do escopo entre a base e a main | Diff vazio nas áreas protegidas na candidata e na integração. [Saída](provas/pos-integracao.txt) | Pós-integração conferida |
 
 ## Repetir antes da submissão
 

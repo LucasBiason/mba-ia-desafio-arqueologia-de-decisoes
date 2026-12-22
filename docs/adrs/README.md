@@ -1,6 +1,6 @@
 # Decisões de arquitetura do Horalis
 
-A consulta marcada por um paciente toca três histórias diferentes. A API precisou continuar funcionando em celulares com versões antigas do app. A agenda passou a separar clínicas por linha depois de um deploy de cinco horas e meia. Já o lembrete saiu de um comando que enviava e-mail para uma fila que escolhe o canal conforme o aceite do paciente.
+Três mudanças ajudam a explicar como o Horalis atende uma consulta. A API precisou continuar funcionando em celulares com versões antigas do app. A agenda passou a separar clínicas por linha depois de um deploy de cinco horas e meia. Já o lembrete saiu de um comando que enviava e-mail para uma fila que escolhe o canal conforme o aceite do paciente.
 
 Para entender o sistema em funcionamento, abra o [HLD](../HLD.md). Para investigar uma mudança, escolha a decisão abaixo e siga seus vínculos até as fontes.
 
@@ -74,7 +74,7 @@ O Sentry aparece isolado porque a integração já existia quando detectou o inc
 
 ## O que ficou fora
 
-Para cada candidato, três perguntas orientaram o corte. **Estrutural** — muda como o sistema é construído, integrado ou operado? **Evidente** — quem trabalhar aqui depois precisará recuperar o motivo para compreender a arquitetura? **Estável** — há um compromisso duradouro, para além de um teste ou ajuste pontual?
+Para cada candidato, três perguntas orientaram a seleção dos registros. **Estrutural** — muda como o sistema é construído, integrado ou operado? **Evidente** — quem trabalhar aqui depois precisará recuperar o motivo para compreender a arquitetura? **Estável** — há um compromisso duradouro, para além de um teste ou ajuste pontual?
 
 | Candidato e evidência | Estrutural | Evidente | Estável | Por que ficou fora |
 | --- | --- | --- | --- | --- |
