@@ -6,7 +6,7 @@ Para entender o sistema em funcionamento, abra o [HLD](../HLD.md). Para investig
 
 ## Linha do tempo
 
-A data indica a escolha documentada. Quando faltou ata ou conversa da decisão, o registro identifica o primeiro marco verificável e explicita a lacuna. *Accepted* indica uma escolha adotada sem substituição encontrada. *Superseded* identifica uma escolha substituída. Uma emenda preserva a parte ainda em uso. **Needs Input** assinala a pergunta sem resposta no acervo.
+A data indica a escolha documentada. Quando faltou ata ou conversa da decisão, o registro identifica um marco verificável e explicita a lacuna. Na ADR-011, 07/06/2021 é a data do primeiro anúncio explícito da migração para a AWS. A implantação terminou em 04/06/2021 e o dia da escolha permanece **Needs Input**. *Accepted* indica uma escolha adotada sem substituição encontrada. *Superseded* identifica uma escolha substituída. Uma emenda preserva a parte ainda em uso. **Needs Input** assinala a pergunta sem resposta no acervo.
 
 | ADR | Data | Decisão | Status |
 | --- | --- | --- | --- |
@@ -85,6 +85,19 @@ Para cada candidato, três perguntas orientaram a seleção dos registros. **Est
 | Scout e Meilisearch, [`a08461f`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/a08461fc0cb50af41cc54b34c174871369376799), [`0494bd3`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/0494bd3dd45e5b63bbc1907479ce7c6f4a39c626) e [`8629f57`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/8629f57bfac93805951caaa655e00a959f5058b8) | Sim | Sim | Não | A [conversa de maio e junho de 2023](../../contexto/slack/geral.md#L65-L81) define um teste com prazo. O ganho pequeno e o custo do índice pesaram contra a continuidade. [`a9de541`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/a9de541185860b5e164fdb14b2c329185673d6e7), [`307e564`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/307e5646c83b09b9c5473f5ad69b03268945080b) e [`c99efbb`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/c99efbbac1a1724a64b197d73d141070b8cf849b) desfazem o experimento. |
 | Tempo limite, tentativas e intervalos do job, [`83763e2`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/83763e2beb4958222488dd3b5d155b52557f7e02) e [diagnóstico de março de 2024](../../contexto/slack/arquitetura.md#L162-L169) | Não | Sim | Não | São parâmetros ajustáveis do worker e do job. O incidente não mudou a fila nem a forma de entrega escolhida. |
 | Extração de Disponibilidade, [`e3b2252`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/e3b22522a2d372e212768e44a73b79c11eb419ce) e [`8cd4f7d`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/8cd4f7d229c8e4a459e66ae8e84114a991e2b167) | Não | Sim | Sim | O painel e a API passam a usar uma classe PHP interna. O nome “serviço” no commit não cria um novo processo ou contrato de rede. |
+| Substituição do simulador S3 local, [`23ac85a`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/23ac85a2d81e81e9e46ead4bfd469b35a6a0de5c), 08/07/2025 | Não | Sim | Sim | O Compose passou de MinIO a S3Mock, criando o bucket na inicialização e retirando o serviço auxiliar e o volume nomeado de anexos. A troca alterou a operação local. O contrato S3 e as URLs pré-assinadas da [ADR-012](ADR-012-anexos-s3.md) permaneceram no código. As fontes não comprovam equivalência completa entre os simuladores. |
 | Tags fixas das imagens, [`989d7cc`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/989d7ccb94f1387756a408cabbe15e375c6a987f) | Não | Não | Não | O Compose fixa versões. A troca das tags de desenvolvimento não introduz outra fronteira na arquitetura. |
 
 O plano de GraphQL e de separar a agenda, em [Próximos passos de 2019](../ARQUITETURA.md), também não basta para registrar uma decisão tomada. A [API entregue](ADR-009-api-rest-versionada.md) é REST. A [disponibilidade](../../app/Agenda/Disponibilidade.php) continua no mesmo código PHP.
+
+### Candidato arquitetural fora da seleção
+
+Em 15/06/2021, o commit [`d93c79b`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/commit/d93c79ba68e899bda630e253308c6f2448b2a726) acrescentou ao Compose o serviço `scheduler`, com `php artisan schedule:work`. O [documento de 2019](../ARQUITETURA.md) já descrevia o cron do servidor acionando a agenda. A decisão sobre o worker e a fila aparece na [ADR-006](ADR-006-fila-redis-worker.md), em fevereiro de 2020. A separação do processo de agendamento em 2021 é uma mudança distinta.
+
+| Candidato | Estrutural | Evidente | Estável | Classificação |
+| --- | --- | --- | --- | --- |
+| Scheduler em container dedicado | Sim, no ambiente de desenvolvimento | Sim | Sim | Candidato a ADR. O commit comprova a mudança de topologia, o [Compose atual](../../docker-compose.yml) confirma a permanência e o [HLD](../HLD.md) explica a responsabilidade do processo. |
+
+**Needs Input** — quais alternativas foram discutidas, o que motivou a separação e quando o processo passou a operar em produção, se isso ocorreu? O commit registra apenas a implementação no ambiente de desenvolvimento.
+
+O limite de 16 registros levou à priorização das escolhas que alteraram a arquitetura do produto, o comportamento da aplicação ou integrações com evidência de uso em operação. A fila dedicada, o armazenamento e o Sentry têm consequências documentadas nos rastros. O scheduler permanece explícito neste inventário e no HLD como candidato válido dentro do seu escopo comprovado.

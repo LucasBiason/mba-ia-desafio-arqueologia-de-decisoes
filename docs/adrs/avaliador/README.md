@@ -36,7 +36,7 @@ find docs/adrs -maxdepth 1 -name 'ADR-*.md' | sort
 
 ## 3. Verificar cada ADR
 
-Foram verificados os status, as seções do MADR, a data citada, a existência dos hashes e os caminhos de evidência. A saída identifica uma fonte que sustenta a data de cada uma das 16 ADRs. A conferência encontrou 47 commits distintos citados nas ADRs, 56 caminhos de fonte e sete caminhos que já não existem no código atual, mas permanecem no histórico.
+Foram verificados os status, as seções do MADR, a data citada, a existência dos hashes e os caminhos de evidência. A saída identifica uma fonte que sustenta a data de cada uma das 16 ADRs. A conferência encontrou 47 commits distintos citados nas ADRs, 56 caminhos de fonte e sete caminhos que já não existem no código atual, mas permanecem no histórico. Na ADR-011, o marco documental de 07/06/2021 foi distinguido da conclusão da migração em 04/06 e da data desconhecida da escolha. [Recorte dos rastros e commits](provas/revisao-de-evidencias.txt).
 
 A ADR-001 exemplifica uma data apoiada no primeiro commit disponível. Sua motivação original está identificada como **Needs Input**. A ADR-015 exemplifica uma decisão com data, alternativas e motivo em ata de reunião.
 
@@ -86,7 +86,7 @@ A renderização local foi feita a partir do próprio bloco Mermaid, com a execu
 
 ![Grafo de relações obtido do Markdown do índice](diagramas/relacoes.png)
 
-Há oito candidatos rejeitados pela regra dos 3 Es. Cada entrada inclui evidência e análise de relevância estrutural, utilidade para entender a arquitetura e estabilidade. O experimento temporário com Scout e Meilisearch, por exemplo, foi revertido. Ele aparece na lista de descartes com as fontes de introdução, avaliação e retirada.
+Há nove candidatos rejeitados pela regra dos 3 Es. Cada entrada inclui evidência e análise de relevância estrutural, utilidade para entender a arquitetura e estabilidade. O experimento temporário com Scout e Meilisearch, por exemplo, foi revertido. Ele aparece na lista de descartes com as fontes de introdução, avaliação e retirada. A troca do simulador S3 em 2025 também foi examinada. O scheduler dedicado de 2021 ficou registrado separadamente como [candidato arquitetural fora da seleção](../README.md#candidato-arquitetural-fora-da-seleção), com seus três Es, escopo comprovado e lacunas.
 
 [Índice e candidatos descartados](../README.md) · [Imagem vetorial do grafo](diagramas/relacoes.svg) · [Saída da renderização Mermaid](provas/mermaid.txt)
 
@@ -172,7 +172,7 @@ Três hipóteses foram corrigidas a partir das fontes, incluindo a tabela das no
 | C10 | Divergência documentada e fonte adotada justificada | A explicação do deploy e a economia no RDS constam da ADR-015. [Recortes](provas/recortes-de-fontes.txt) · [ADR](../ADR-015-schema-unico-tenant-id.md) | Conferido no caso documentado, revisão interna da cobertura |
 | C11 | Índice integral, em ordem, número, título, status, data e link | 16 linhas comparadas com os metadados. [Saída](provas/checagem-estrutural.txt) | Conferido |
 | C12 | Mermaid renderizável e grafo coerente | Render local com 16 nós, 16 arestas correspondentes aos metadados. [Saída](provas/mermaid.txt) · [Imagem](diagramas/relacoes.png) | Conferido localmente e no GitHub |
-| C13 | Quatro ou mais descartes com evidência e regra 3 Es | Oito descartes explicados. [Índice](../README.md#o-que-ficou-fora) | Conferido |
+| C13 | Quatro ou mais descartes com evidência e regra 3 Es | Nove descartes explicados e um candidato arquitetural registrado à parte. [Índice](../README.md#o-que-ficou-fora) | Conferido |
 | C14 | As dez seções do HLD | Dez seções identificadas. [HLD](../../HLD.md) | Conferido |
 | C15 | HLD retrata HEAD sem omitir containers ou incluir obsoletos | Sete serviços no Compose, S3Mock atual, sem MinIO no retrato vigente. [Recortes](provas/recortes-de-fontes.txt) · [HLD](../../HLD.md) | Conferido nos componentes públicos, revisão interna do estado |
 | C16 | Links para ADRs vigentes | As 14 ADRs Accepted aparecem no HLD. [Saída](provas/checagem-estrutural.txt) | Conferido |
