@@ -1,0 +1,52 @@
+Revisão das evidências históricas — base analisada 683762ff17c93179b597bb06c703a80d82d82d06.
+
+I. Migração para AWS
+$ git show -s --format="%h %as %s" 69b2887 cad4e26
+69b2887 2021-05-11 chore: configuração para rodar atrás do load balancer
+cad4e26 2021-06-08 chore: remove script de deploy da vps
+$ git show 683762f:contexto/slack/arquitetura.md | sed -n "103,107p"
+[2021-06-07 09:30] Rafael Lima: pessoal, o Thiago começou hoje e vai cuidar de infra. Thiago, esse é o canal onde a gente briga sobre arquitetura kkk
+[2021-06-07 09:32] Thiago Fonseca: opa, bom dia! prazer
+[2021-06-07 09:35] Rafael Lima: e pra registrar aqui: a migração da VPS pra AWS terminou na sexta. RDS, ElastiCache, aplicação e worker rodando lá. a VPS desliga dia 30
+[2021-06-07 09:36] Juliana Prado: finalmente
+[2021-06-07 09:40] Thiago Fonseca: vou passar a semana lendo o que tem de infra, depois venho com um monte de pergunta
+$ python3: conferir o dia da semana e a sexta anterior ao anúncio
+Anúncio: 2021-06-07 (segunda-feira); sexta anterior: 2021-06-04.
+O término da implantação decorre do anúncio. A data em que a escolha foi fechada continua sem evidência.
+
+II. Scheduler
+$ git show -s --format="%h %as %s" d93c79b
+d93c79b 2021-06-15 feat(infra): scheduler em contêiner próprio
+$ git diff --stat d93c79b^ d93c79b
+ docker-compose.yml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+$ git show d93c79b:docker-compose.yml | rg -n "scheduler:|schedule:work"
+25:  scheduler:
+29:    command: php artisan schedule:work
+$ git show 683762f:docker-compose.yml | rg -n "scheduler:|schedule:work"
+44:  scheduler:
+46:    command: php artisan schedule:work
+$ git show 683762f:docs/ARQUITETURA.md | rg -n "cron -->|cron do servidor"
+18:cron --> php artisan schedule:run --> lembretes:enviar --> SMTP
+49:O paciente recebe um e-mail de lembrete com até 24 horas de antecedência. Quem envia é o comando `php artisan lembretes:enviar`, agendado no `app/Console/Kernel.php` para rodar a cada 10 minutos; o cron do servidor chama o `schedule:run` a cada minuto.
+
+III. Simulador S3 local
+$ git show -s --format="%h %as %s" 23ac85a
+23ac85a 2025-07-08 chore(infra): bucket criado na subida do s3 local
+$ git diff --name-only 23ac85a^ 23ac85a
+.env.example
+docker-compose.yml
+$ git diff --exit-code 23ac85a^ 23ac85a -- app config tests
+Código de saída: 0; nenhuma modificação da aplicação, configuração Laravel ou testes nessa revisão.
+$ git show 683762f:contexto/slack/arquitetura.md | sed -n "121,127p"
+[2021-08-10 11:05] Rafael Lima: anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público
+[2021-08-10 11:06] Rafael Lima: e no mesmo movimento a sessão vai pro Redis, que a gente já tem no ElastiCache
+[2021-08-10 11:08] Thiago Fonseca: eu crio o bucket com bloqueio de acesso público e criptografia, e uma role pra aplicação só com put/get nele
+[2021-08-10 11:10] Juliana Prado: eu faço o código do upload e do download
+[2021-08-10 11:12] Thiago Fonseca: e eu o disco s3 (minio no compose de dev) e um comando pra copiar o que já tá em storage/app/anexos
+[2021-08-10 11:13] Rafael Lima: sessão é só SESSION_DRIVER=redis, usa a conexão que já existe
+[2021-08-12 10:15] Thiago Fonseca: bucket e role prontos em produção
+$ git show 23ac85a:docker-compose.yml | rg -n "s3mock|INITIAL_BUCKETS|9090"
+71:    image: adobe/s3mock:4.7.0
+73:      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: horalis-anexos
+75:      - "9090:9090"
