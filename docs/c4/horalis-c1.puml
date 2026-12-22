@@ -27,5 +27,7 @@ Rel_D(horalis, sentry, "Reporta exceções")
 Rel_D(horalis, meta, "Solicita lembrete com aceite")
 Rel_D(horalis, twilio, "Solicita SMS se necessário")
 
+SHOW_LEGEND()
+
 footer O envio externo depende do driver escolhido. Em modo log, a mensagem fica no registro local.
 @enduml

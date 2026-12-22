@@ -43,5 +43,7 @@ Rel_U(app, sentry, "Reporta exceções", "SDK Sentry Laravel")
 Rel_U(worker, sentry, "Reporta exceções", "SDK Sentry Laravel")
 Rel_U(scheduler, sentry, "Reporta exceções", "SDK Sentry Laravel")
 
+SHOW_LEGEND()
+
 footer As três funções PHP usam a mesma imagem. Os drivers de lembrete usam log por padrão. O S3Mock é local.
 @enduml

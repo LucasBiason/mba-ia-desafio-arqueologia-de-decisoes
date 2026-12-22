@@ -51,5 +51,7 @@ Rel_D(modelos, status, "Emite AgendamentoStatusAlterado")
 Rel_D(modelos, cpf, "Gera o índice ao salvar")
 Rel(web, cpf, "Calcula a chave da busca")
 
+SHOW_LEGEND()
+
 footer Os processos scheduler e worker executam a mesma base de código em containers próprios. Veja o C2 para a fila e os canais.
 @enduml

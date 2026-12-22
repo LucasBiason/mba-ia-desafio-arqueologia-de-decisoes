@@ -1,0 +1,14 @@
+[
+  "GET /health devolve 200 e estado ok",
+  "GET /login apresenta o formulário",
+  "Login de demonstração abre a agenda com consultas do seed",
+  "Filtro de profissional restringe os registros da agenda",
+  "Abre o formulário de novo agendamento sem salvar dados",
+  "Painel de Profissionais",
+  "Painel de Lista de espera",
+  "Logout da recepção volta à tela de login",
+  "API sem token responde 401",
+  "POST /api/v1/auth/token devolve 201 ao paciente de demonstração",
+  "GET /api/v1/agendamentos autenticado devolve a lista do seed",
+  "GET /api/v1/horarios devolve a lista de horários"
+]

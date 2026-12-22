@@ -1,0 +1,28 @@
+SHA examinado:
+4ad90ab9a6056d57dd5446839e8908baf7e89624
+$ java -jar plantuml.jar -checkonly "docs/c4/*.puml"
+Código de saída: 0
+$ java -jar plantuml.jar -tsvg -o [diretório temporário] "docs/c4/*.puml"
+Código de saída: 0
+$ java -jar plantuml.jar -tpng -o [diretório temporário] "docs/c4/*.puml"
+Código de saída: 0
+horalis-c1.png: PNG image data, 1131 x 647, 8-bit colormap, non-interlaced
+horalis-c2.png: PNG image data, 1956 x 1020, 8-bit colormap, non-interlaced
+horalis-c3.png: PNG image data, 1655 x 1614, 8-bit colormap, non-interlaced
+
+Reexecução após inclusão das legendas; os arquivos gráficos publicados correspondem a esta revisão.
+Revisão dos três diagramas com legenda C4, 2026-12-22.
+6452c4efcddf84d309578f35b1b8eddb26e600ff879aa9c69451466ddd86245d  docs/c4/horalis-c1.puml
+9c944f602a904321e8d91295a900f31354cbca90a5f4f4f1b42e59a29c6a9b70  docs/c4/horalis-c2.puml
+774e06332a13f2b88081a8e57bb563480a639d2514b422d92c67fff51f4b1f39  docs/c4/horalis-c3.puml
+$ java -jar plantuml.jar -checkonly "docs/c4/*.puml"
+Código de saída: 0
+horalis-c1.png: PNG image data, 1140 x 780, 8-bit colormap, non-interlaced
+horalis-c2.png: PNG image data, 2152 x 1234, 8-bit colormap, non-interlaced
+horalis-c3.png: PNG image data, 1667 x 1608, 8-bit colormap, non-interlaced
+4dfcd3930cc31a540aebad7b7b056a6abfab67692e26883e69a8995c6ae2488e  horalis-c1.png
+0e72af0c64064324e20c90a45f5419149641e328fd689f852baf346a66443072  horalis-c2.png
+e7c934de5be4488513c7698f91c65a25f493da004f21b58af8cd065cea0124a9  horalis-c3.png
+2ede4b4731a0b2a5d4483d97c0dc5c2a3c3fd1b755708d8db5a30e6a1e6ea47f  horalis-c1.svg
+6c4b53e20680dbd8ebc11c03e11f17595f65c28b0e1ad323905fc08a99f5b7a4  horalis-c2.svg
+42d19c675b3f734a9b110dd22d594513a96de05f1901e2479e10812052f2a124  horalis-c3.svg

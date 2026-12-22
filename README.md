@@ -2,7 +2,7 @@
 
 Em abril de 2022, uma mudança para registrar o convênio de uma consulta levou cerca de cinco horas e meia para chegar a todas as clínicas. A explicação começa em 2019, quando uma consulta SQL sem o filtro certo parecia o risco mais urgente. Três anos depois, a solução adotada para proteger os dados tinha se tornado um problema de deploy.
 
-Essa história é uma boa entrada para a [arqueologia de decisões proposta pela Full Cycle](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/blob/683762ff17c93179b597bb06c703a80d82d82d06/README.md). O objetivo foi descobrir quais escolhas moldaram o Horalis, o que mudou de lá para cá e até onde as fontes permitem explicar os motivos.
+Essa história é uma boa entrada para a [investigação arquitetural descrita no enunciado original](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/blob/683762ff17c93179b597bb06c703a80d82d82d06/README.md). O objetivo foi descobrir quais escolhas moldaram o Horalis, o que mudou de lá para cá e até onde as fontes permitem explicar os motivos.
 
 ## Por onde começar
 
@@ -10,6 +10,7 @@ Essa história é uma boa entrada para a [arqueologia de decisões proposta pela
 2. **Para explorar as demais escolhas**, use a [linha do tempo das 16 ADRs](docs/adrs/README.md). O índice contém o grafo de relações e os candidatos descartados pelos três Es.
 3. **Para trabalhar no sistema atual**, abra o [HLD](docs/HLD.md). Ele acompanha uma marcação, um cancelamento, um anexo e um lembrete até o último passo que aparece no código.
 4. **Para visualizar o sistema**, siga a sequência [C1 · pessoas e integrações](docs/c4/horalis-c1.puml), [C2 · containers e protocolos](docs/c4/horalis-c2.puml) e [C3 · componentes da aplicação](docs/c4/horalis-c3.puml). Os arquivos são fontes PlantUML com a biblioteca C4.
+5. **Para conferir a entrega**, siga o [roteiro de avaliação](docs/adrs/avaliador/README.md), com os comandos e as evidências organizados na ordem de verificação.
 
 ## Como a investigação foi conduzida
 
@@ -17,14 +18,20 @@ A primeira leitura foi a [nota da Camila](contexto/LEIA-ME.md). Ela avisa que ho
 
 O trabalho de leitura, elaboração dos textos e revisão técnica contou com **OpenAI Codex**. Uma frente do Codex levantou as decisões, confrontou os rastros com o histórico e redigiu os documentos. Outra fez uma leitura independente das fontes e dos vínculos. A verificação humana permanece separada dessa revisão assistida.
 
-A sequência de trabalho foi da reconstrução histórica até a verificação do desenho atual.
+### Roteiro da investigação
 
-1. Ler as atas, o e-mail da DPO, os canais de Slack, a arquitetura antiga e o postmortem. Separar o dia dos acontecimentos da data em que os arquivos foram exportados.
-2. Percorrer o histórico completo com `git log --reverse`. Abrir com `git show` os commits que introduziram, modificaram ou removeram cada mecanismo. Para um arquivo removido, a ADR aponta para uma revisão em que ele ainda existia.
-3. Confrontar os relatos com as rotas, os modelos, os comandos, os testes e o Compose da revisão [`683762f`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/tree/683762ff17c93179b597bb06c703a80d82d82d06). Aplicar os três Es, escrever as ADRs e revisar as relações no índice. Onde só havia prova da adoção, registrar o limite da data e a dúvida em **Needs Input**.
-4. Desenhar os três níveis C4, conferir as imagens e consolidar o HLD. Verificar os links, as datas, os hashes e a correspondência entre o grafo Mermaid e os metadados das ADRs.
+| Etapa | Investigação e orientação à IA | Conferência |
+| --- | --- | --- |
+| 1. Delimitar | Ler a nota de contexto, fixar a revisão de referência e preservar o histórico completo. | Comparar a árvore entregue à revisão de origem; limitar as alterações aos documentos permitidos. |
+| 2. Mapear | Ler atas, e-mail, Slack, arquitetura antiga e postmortem. Separar a data dos acontecimentos da data de exportação. | Identificar a fonte de cada informação e as lacunas declaradas pela equipe. |
+| 3. Localizar | Percorrer `git log --reverse` e usar `git show` para localizar introduções, ajustes e remoções. | Abrir os diffs e confirmar caminhos, hashes e datas; para arquivos removidos, apontar uma revisão em que existiam. |
+| 4. Selecionar | Aplicar os três Es (estrutural, evidente e estável) e separar as decisões dos candidatos descartados. | Conferir a relevância arquitetural de cada candidato e registrar a justificativa de exclusão. |
+| 5. Reconstruir | Redigir uma ADR por decisão, com opções, consequência, status, data e evidências. | Distinguir adoção, motivação e consequência; registrar divergências e perguntas sem resposta como **Needs Input**. |
+| 6. Relacionar | Ordenar as ADRs e vincular substituições, emendas e dependências. | Comparar o índice, o grafo Mermaid, os metadados de cada ADR e o estado vigente. |
+| 7. Desenhar | Elaborar HLD e C1, C2 e C3 a partir das rotas, modelos, processos e Compose da revisão [`683762f`](https://github.com/LucasBiason/mba-ia-desafio-arqueologia-de-decisoes/tree/683762ff17c93179b597bb06c703a80d82d82d06). | Conferir nomes, fronteiras, protocolos, fluxos e riscos contra o código; compilar e ler os diagramas. |
+| 8. Revisar | Fazer uma leitura independente da reconstrução e percorrer os critérios de avaliação. | Conferir a integridade das fontes, as referências e a coerência dos documentos, deixando identificadas as verificações que dependem da lista interna do avaliador. |
 
-A skill **sdd-design-docs**, do MiniBrain, serviu de referência para a estrutura MADR, os três Es e a separação dos níveis C4. Os textos de [análise de ADRs](https://github.com/devfullcycle/claude-mkt-place/blob/main/plugins/adrs-management/agents/adr-analyzer.md), [geração](https://github.com/devfullcycle/claude-mkt-place/blob/main/plugins/adrs-management/agents/adr-generator.md), [relações](https://github.com/devfullcycle/claude-mkt-place/blob/main/plugins/adrs-management/agents/adr-linker.md) e [diagramas C4](https://github.com/devfullcycle/claude-mkt-place/blob/main/plugins/diagrams-generator/agents/c4-diagram-generator.md) do professor foram consultados como material de referência em 21/12/2026. A adaptação manteve os status do curso, a data ISO e os hashes. Para os diagramas, as entradas foram o código e o Compose, já que o legado não traz um FDD.
+O procedimento usou a estrutura MADR, a regra dos três Es e a separação dos níveis C4. As instruções de análise e geração foram adaptadas para preservar os status e a marcação **Needs Input** em inglês, os textos em português, as datas ISO e os commits verificáveis. Como o trabalho reconstrói uma arquitetura existente, os diagramas partiram do código, do Compose e do HLD. As incertezas históricas permaneceram nas ADRs e os riscos atuais ficaram no HLD.
 
 ## Prompts de trabalho
 
