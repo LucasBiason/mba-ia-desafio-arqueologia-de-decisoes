@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Context>
+title Horalis  ·  C1  |  Pessoas e sistemas externos
+skinparam wrapWidth 215
+skinparam nodesep 50
+skinparam ranksep 52
+skinparam shadowing false
+' Fontes: routes/web.php, routes/api.php, app/Models/User.php,
+' app/Anexos/ArmazenamentoAnexos.php, app/Lembretes/Canais e app/Exceptions/Handler.php.
+Person(equipe, "Equipe da clínica", "Recepção, profissionais e administração usam o painel.")
+Person(paciente, "Paciente", "Organiza suas consultas e recebe lembretes.")
+System_Ext(mobile, "App do paciente", "Cliente da API. Seu código fica fora deste repositório.")
+
+System(horalis, "Horalis", "Organiza a agenda de cada clínica e programa os lembretes das consultas.")
+
+System_Ext(storage, "Armazenamento S3", "Guarda os arquivos dos agendamentos.")
+System_Ext(sentry, "Sentry", "Recebe exceções quando configurado.")
+System_Ext(meta, "WhatsApp Cloud API", "A Meta processa o canal com aceite.")
+System_Ext(twilio, "Twilio", "Processa o SMS de reserva.")
+
+Rel_D(equipe, horalis, "Atende pacientes e gerencia a agenda")
+Rel_R(paciente, mobile, "Consulta horários e marca ou cancela")
+Rel_D(mobile, horalis, "Acessa a agenda do paciente")
+Rel_D(horalis, storage, "Guarda anexos")
+Rel(equipe, storage, "Baixa pela URL temporária")
+Rel_D(horalis, sentry, "Reporta exceções")
+Rel_D(horalis, meta, "Solicita lembrete com aceite")
+Rel_D(horalis, twilio, "Solicita SMS se necessário")
+
+SHOW_LEGEND()
+
+footer O envio externo depende do driver escolhido. Em modo log, a mensagem fica no registro local.
+@enduml

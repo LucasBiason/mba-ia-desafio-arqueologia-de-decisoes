@@ -1,0 +1,4 @@
+SHA examinado:
+4ad90ab9a6056d57dd5446839e8908baf7e89624
+Render local do bloco Mermaid do índice, offline
+Mermaid 16 nós, 16 arestas

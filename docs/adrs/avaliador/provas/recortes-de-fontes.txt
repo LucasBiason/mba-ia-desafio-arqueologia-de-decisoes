@@ -1,0 +1,52 @@
+Recortes obtidos com Git da revisão examinada, sem dados de execução, credenciais ou contatos.
+$ git rev-parse HEAD
+4ad90ab9a6056d57dd5446839e8908baf7e89624
+
+$ git cat-file -e c5c258b^{commit}
+Código de saída: 0
+$ git show -s --format="%h %as %s" c5c258b
+c5c258b 2019-04-01 projeto inicial (laravel 5.8)
+
+$ git log main --oneline -- app/Console/Commands/TenantsMigrate.php
+827b1b7 refactor: remove schema por clínica
+d2bbdab chore: tenants:migrate registra no log o tempo de cada schema
+827eee1 tenants:migrate segue se um schema falhar
+6d40f5d tenants:migrate mostra progresso
+797ec44 comando tenants:migrate
+
+$ git grep -n -E "10h12|15h44" HEAD -- docs/postmortems/2022-04-12-deploy-travado.md
+HEAD:docs/postmortems/2022-04-12-deploy-travado.md:17:- Duração total: das 10h12 às 15h44 (aprox. 5h30).
+HEAD:docs/postmortems/2022-04-12-deploy-travado.md:40:| 10h12 | `tenants:migrate` começa pelo primeiro schema. |
+HEAD:docs/postmortems/2022-04-12-deploy-travado.md:49:| 15h44 | Último schema migrado. Erros 500 cessam no Sentry. |
+
+Ata de 20/05/2022, trecho relativo ao motivo da escolha (linha 62):
+Efeito colateral bem-vindo, citado pelo Thiago: com um schema só, o número de conexões e o volume de metadados caem, e provavelmente dá para usar uma instância de RDS menor depois da migração. **Não foi motivo da escolha**; Rafael pediu para não vender a mudança internamente como economia, porque o motivo é o deploy.
+
+Trechos de casts e execução (git grep no HEAD):
+HEAD:app/Console/Commands/EnfileirarLembretes.php:34:                        EnviarLembreteAgendamento::dispatch($id);
+HEAD:app/Listeners/AvisarListaEspera.php:32:            $entrada->forceFill(['avisado_em' => now()])->save();
+HEAD:app/Listeners/AvisarListaEspera.php:34:            Log::info('Horário liberado avisado para a lista de espera', [
+HEAD:app/Models/Agendamento.php:52:        'notas_clinicas' => 'encrypted',
+HEAD:app/Models/Paciente.php:36:        'cpf' => 'encrypted',
+
+$ git show --format=oneline 827b1b7 -- app/Jobs/EnviarLembreteAgendamento.php
+827b1b71a4f067c7df7db0d2d6683b90d9a07422 refactor: remove schema por clínica
+-    public function __construct($tenantId, $agendamentoId)
++    public function __construct($agendamentoId)
+
+Comparação da implementação de armazenamento entre 2021 e a revisão examinada:
+72295a3:docker-compose.yml:61:    image: minio/minio:RELEASE.2021-08-05T22-01-19Z
+72295a3:docker-compose.yml:73:    image: minio/mc:RELEASE.2021-07-27T06-46-19Z
+HEAD:docker-compose.yml:72:    image: adobe/s3mock:4.7.0
+
+Serviços do Compose em HEAD:
+  nginx:
+  app:
+  worker:
+  scheduler:
+  postgres:
+  redis:
+  s3:
+
+Comparação da revisão usada para as capturas anteriores com a revisão examinada:
+README.md

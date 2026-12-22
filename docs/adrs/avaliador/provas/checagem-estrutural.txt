@@ -1,0 +1,24 @@
+base 683762ff17c93179b597bb06c703a80d82d82d06 origin/main local 683762ff17c93179b597bb06c703a80d82d82d06 candidato 4ad90ab9a6056d57dd5446839e8908baf7e89624
+histórico 163 167 diff restrito vazio
+links {'relativos': 260, 'commit': 71, 'linhas': 25, 'blob': 14, 'tree': 2, 'referências externas verificadas': 4} commits únicos todos 64 commits únicos ADRs 47 caminhos únicos de fonte ADRs 56 só históricos ['app/Console/Commands/EnviarLembretes.php', 'app/Console/Commands/MigrarAnexosParaS3.php', 'app/Console/Commands/TenantsMigrate.php', 'app/Console/Commands/UnificarSchemas.php', 'app/Http/Middleware/DefinirSchemaTenant.php', 'app/Tenancy/GerenciadorSchemas.php', 'scripts/deploy.sh']
+1 2019-04-01 Accepted 2 hashes evidência da data c5c258b
+2 2019-04-02 Accepted 3 hashes evidência da data 2019-04-02-kickoff-tecnico.md
+3 2019-04-02 Superseded 3 hashes evidência da data 2019-04-02-kickoff-tecnico.md
+4 2019-06-03 Superseded 2 hashes evidência da data arquitetura.md
+5 2019-09-10 Accepted 2 hashes evidência da data 2bc64ae
+6 2020-02-12 Accepted 4 hashes evidência da data e4cf1d5, arquitetura.md
+7 2020-03-10 Accepted 2 hashes evidência da data 850b301, arquitetura.md
+8 2020-03-10 Accepted 2 hashes evidência da data arquitetura.md
+9 2021-02-17 Accepted 4 hashes evidência da data arquitetura.md
+10 2021-02-17 Accepted 3 hashes evidência da data arquitetura.md
+11 2021-06-07 Accepted 2 hashes evidência da data arquitetura.md
+12 2021-08-10 Accepted 5 hashes evidência da data 72295a3, arquitetura.md
+13 2021-08-10 Accepted 1 hashes evidência da data arquitetura.md
+14 2022-05-04 Accepted 4 hashes evidência da data 2022-05-03-dpo-criptografia.md
+15 2022-05-20 Accepted 10 hashes evidência da data 2022-05-20-reuniao-tenancy.md, arquitetura.md
+16 2023-09-12 Accepted 5 hashes evidência da data 16d93d2, geral.md
+índice exato 16 vigentes no HLD 14 Needs Input nas ADRs [1, 4, 5, 8, 9, 10, 11, 12, 13, 14, 16]
+relações 32 pares 16 arestas 16
+descartes 8
+C2 ['app', 'nginx', 'postgres', 'redis', 's3', 'scheduler', 'worker'] 17 relações com rótulo de tecnologia
+verificações mecânicas concluídas

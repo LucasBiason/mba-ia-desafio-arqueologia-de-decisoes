@@ -1,0 +1,49 @@
+@startuml
+!include <C4/C4_Container>
+title Horalis  ·  C2  |  Containers e protocolos
+skinparam wrapWidth 195
+skinparam nodesep 50
+skinparam ranksep 55
+skinparam shadowing false
+' Fontes: docker-compose.yml, docker/nginx/default.conf, docker/Dockerfile,
+' config/{cache,database,queue,session,lembretes}.php e app/Jobs/EnviarLembreteAgendamento.php.
+Person(equipe, "Equipe da clínica", "Usa o navegador.")
+Person(paciente, "Paciente", "Acessa a própria agenda.")
+System_Ext(mobile, "App do paciente", "Cliente da API v1.")
+
+System_Boundary(horalis, "Horalis  ·  sete serviços do ambiente de desenvolvimento") {
+    Container(nginx, "nginx", "Nginx 1.27", "Serve arquivos estáticos e encaminha PHP.")
+    Container(app, "app", "PHP-FPM 8.2 · Laravel 10", "Painel Blade e API REST.")
+    Container(scheduler, "scheduler", "Laravel · schedule:work", "Seleciona consultas e enfileira lembretes.")
+    Container(worker, "worker", "Laravel · queue:work", "Executa os jobs e tenta os canais em ordem.")
+    ContainerDb(pg, "postgres", "PostgreSQL 16", "Agenda, clínicas, pacientes, tokens e metadados.")
+    ContainerDb(redis, "redis", "Redis 7", "Fila, sessões, cache e travas.")
+    ContainerDb(s3, "s3", "Adobe S3Mock 4.7", "Emula o armazenamento S3 de anexos.")
+}
+
+System_Ext(sentry, "Sentry", "Recebe exceções se configurado.")
+System_Ext(meta, "WhatsApp Cloud API", "Primeiro canal, com aceite.")
+System_Ext(twilio, "Twilio", "Alternativa por SMS.")
+
+Rel_R(paciente, mobile, "Usa o app", "Interface móvel")
+Rel_D(mobile, nginx, "Consome a v1", "HTTP · JSON")
+Rel_D(equipe, nginx, "Opera o painel", "HTTP · HTML")
+Rel_D(nginx, app, "Encaminha requisições", "FastCGI · TCP 9000")
+Rel_D(app, pg, "Lê e grava dados", "SQL · PDO pgsql")
+Rel_D(app, redis, "Mantém sessões e cache", "Predis · TCP")
+Rel_D(app, s3, "Grava anexos", "API S3 · HTTP")
+Rel(equipe, s3, "Baixa com URL assinada", "HTTP GET")
+Rel_D(scheduler, pg, "Seleciona consultas", "SQL · PDO pgsql")
+Rel_D(scheduler, redis, "Trava e enfileira", "Predis · TCP")
+Rel_D(worker, redis, "Consome a fila", "Predis · TCP")
+Rel_D(worker, pg, "Confere e marca o envio", "SQL · PDO pgsql")
+Rel_U(worker, meta, "Solicita template", "HTTPS · JSON")
+Rel_U(worker, twilio, "Solicita SMS", "HTTPS · formulário")
+Rel_U(app, sentry, "Reporta exceções", "SDK Sentry Laravel")
+Rel_U(worker, sentry, "Reporta exceções", "SDK Sentry Laravel")
+Rel_U(scheduler, sentry, "Reporta exceções", "SDK Sentry Laravel")
+
+SHOW_LEGEND()
+
+footer As três funções PHP usam a mesma imagem. Os drivers de lembrete usam log por padrão. O S3Mock é local.
+@enduml

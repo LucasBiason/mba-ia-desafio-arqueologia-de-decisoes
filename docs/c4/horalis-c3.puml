@@ -1,0 +1,57 @@
+@startuml
+!include <C4/C4_Component>
+title Horalis  ·  C3  |  Componentes do container app
+skinparam wrapWidth 210
+skinparam nodesep 50
+skinparam ranksep 58
+skinparam shadowing false
+' Fontes: app/Http/Kernel.php, app/Providers, app/Http/Controllers, app/Models,
+' app/Tenancy, app/Agenda, app/Anexos, app/Criptografia, app/Events e app/Listeners.
+Container(nginx, "nginx", "Nginx", "Recebe o painel e a API.")
+
+Container_Boundary(php, "app  ·  monólito Laravel 10 em PHP-FPM") {
+    Component(http, "Entrada HTTP", "Kernel e rotas", "Separa web e API v1. Aplica os middlewares de cada grupo.")
+    Component(auth, "Autenticação", "Sessão · Sanctum", "Valida a equipe ou o paciente. O login da API emite o token.")
+    Component(tenant, "Contexto da clínica", "IdentificarTenant · TenantContext", "Define a clínica da identidade autenticada.")
+    Component(web, "Painel", "Controllers web · Blade", "Atende a recepção, a agenda, os pacientes e os anexos.")
+    Component(api, "API v1", "Controllers REST · Resources", "Lista horários, marca, remarca e cancela consultas.")
+    Component(agenda, "Disponibilidade", "Serviço PHP", "Calcula horários e verifica bloqueios e conflitos.")
+    Component(anexos, "ArmazenamentoAnexos", "Laravel Storage", "Grava objetos e gera URLs temporárias.")
+    Component(modelos, "Modelos da clínica", "Eloquent · TenantScope", "Persistem dados, aplicam o escopo ativo e cifram CPF e notas.")
+    Component(cpf, "Busca por CPF", "HashCpf", "Normaliza dígitos e calcula o HMAC para comparação.")
+    Component(status, "Mudanças de status", "Evento e listeners locais", "Registra a transição. Em cancelamento, marca e registra os avisos da lista.")
+    Component(erros, "Exceções", "Handler · SDK Sentry", "Captura exceções reportáveis.")
+}
+
+ContainerDb(pg, "postgres", "PostgreSQL", "Tabelas compartilhadas.")
+ContainerDb(redis, "redis", "Redis", "Sessões e cache.")
+ContainerDb(s3, "s3", "S3Mock no desenvolvimento", "Armazena anexos.")
+System_Ext(sentry, "Sentry", "Destino configurável.")
+
+Rel_D(nginx, http, "Encaminha PHP", "FastCGI")
+Rel_D(http, auth, "Autentica rotas protegidas")
+Rel_R(auth, tenant, "Fornece a identidade")
+Rel_D(auth, redis, "Recupera a sessão web", "Predis")
+Rel(auth, pg, "Consulta usuários e tokens", "Eloquent · SQL")
+Rel_D(http, web, "Entrega as rotas web")
+Rel_D(http, api, "Entrega as rotas v1")
+Rel(http, erros, "Encaminha exceções")
+Rel_D(erros, sentry, "Reporta se configurado", "SDK Laravel")
+Rel_D(web, anexos, "Delega upload e URL")
+Rel_D(anexos, s3, "Grava o arquivo", "API S3")
+Rel(anexos, modelos, "Registra metadados")
+Rel_D(web, agenda, "Verifica dia e conflito")
+Rel_D(api, agenda, "Consulta e valida horários")
+Rel_D(agenda, modelos, "Consulta a agenda")
+Rel(web, modelos, "Cadastra e consulta")
+Rel(api, modelos, "Opera a agenda do paciente")
+Rel(modelos, tenant, "Lê a clínica para o escopo")
+Rel_D(modelos, pg, "Lê e persiste", "PDO pgsql")
+Rel_D(modelos, status, "Emite AgendamentoStatusAlterado")
+Rel_D(modelos, cpf, "Gera o índice ao salvar")
+Rel(web, cpf, "Calcula a chave da busca")
+
+SHOW_LEGEND()
+
+footer Os processos scheduler e worker executam a mesma base de código em containers próprios. Veja o C2 para a fila e os canais.
+@enduml
